@@ -30,7 +30,8 @@ const OVERFLOW: Readonly<Record<string, string>> = {
 const MARKERS: Readonly<Record<string, string>> = {
   'parent-content': 'data-worktree-card-parent-content',
   'meta-row': 'data-worktree-card-meta-row',
-  'hover-trigger': 'data-worktree-card-hover-trigger'
+  'hover-trigger': 'data-worktree-card-hover-trigger',
+  'title-row': 'data-worktree-card-title-row'
 }
 
 const BOX_PROPS = [
@@ -44,6 +45,7 @@ const BOX_PROPS = [
   'inset',
   'overflow',
   'hoverGroup',
+  'anchor',
   'marker'
 ] as const
 
@@ -73,7 +75,9 @@ function boxAttrs(
       props.inset === 'start' && 'pl-1',
       props.inset === 'hair' && 'pr-px',
       pick(OVERFLOW, props.overflow),
-      props.hoverGroup === true && 'group/worktree-card'
+      props.hoverGroup === true && 'group/worktree-card',
+      // Lets an out-of-flow child (the Option delete button) sit on the box without resizing it.
+      props.anchor === true && 'relative'
     ),
     ...(marker ? { [marker]: '' } : {})
   }

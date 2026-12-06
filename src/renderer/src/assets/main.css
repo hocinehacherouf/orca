@@ -2709,6 +2709,17 @@ html.native-shell .app-layout {
   background: color-mix(in srgb, var(--sidebar-accent) 40%, transparent);
 }
 
+/* Why: the Option delete button sits over the title row's time; hide what it covers instead of reflowing every row (#54022). */
+[data-worktree-card-hover-trigger]:is(:hover, :focus-within)
+  [data-worktree-card-title-row]:has(> [data-workspace-delete-quick-action])
+  :is(
+    [data-worktree-card-slot='time'],
+    [data-worktree-card-slot='working'],
+    [data-worktree-card-slot='monitoring']
+  ) {
+  visibility: hidden;
+}
+
 /* Why: one multi-selected look for every list on the card surface (workspaces and
    agents); after the hover rules so it wins, and never on the active/open row. */
 [data-worktree-card-surface][data-worktree-card-selected]:not([data-worktree-card-active]) {
