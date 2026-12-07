@@ -2710,7 +2710,7 @@ html.native-shell .app-layout {
 }
 
 /* Why: the Option delete button sits over the end of the title row; hide what it covers instead of reflowing every row (#54022).
-   Hidden, the line project chip also stops taking clicks meant for the button; a focused chip stays so focus is not dropped. */
+   Hidden, the line project chip also stops taking clicks meant for the button; a focused chip or indicator stays so focus is not dropped. */
 [data-worktree-card-hover-trigger]:is(:hover, :focus-within)
   [data-worktree-card-title-row]:has(> [data-workspace-delete-quick-action])
   :is(
@@ -2718,14 +2718,16 @@ html.native-shell .app-layout {
     [data-worktree-card-slot='working'],
     [data-worktree-card-slot='monitoring'],
     [data-worktree-card-slot='offline'],
-    [data-worktree-card-title-indicators],
+    [data-worktree-card-title-indicators]:not(:focus-within),
     [data-worktree-card-line-repo]:not(:focus-within)
   ) {
   visibility: hidden;
 }
 
-/* Why: a keyboard-focused line project chip keeps the row's end; the button stays out of its way. */
-[data-worktree-card-title-row]:has([data-worktree-card-line-repo]:focus-within)
+/* Why: a keyboard-focused chip or indicator keeps the row's end; the button stays out of its way. */
+[data-worktree-card-title-row]:has(
+    :is([data-worktree-card-line-repo], [data-worktree-card-title-indicators]):focus-within
+  )
   > [data-workspace-delete-quick-action] {
   visibility: hidden;
 }
