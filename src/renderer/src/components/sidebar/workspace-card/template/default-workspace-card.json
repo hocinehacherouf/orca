@@ -135,7 +135,7 @@
                     {
                       "el": "Row",
                       "when": "vars.lineRepo",
-                      "props": { "keep": true },
+                      "props": { "keep": true, "marker": "line-repo" },
                       "children": [
                         {
                           "el": "RepoChip",

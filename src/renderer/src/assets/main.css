@@ -2709,13 +2709,16 @@ html.native-shell .app-layout {
   background: color-mix(in srgb, var(--sidebar-accent) 40%, transparent);
 }
 
-/* Why: the Option delete button sits over the title row's time; hide what it covers instead of reflowing every row (#54022). */
+/* Why: the Option delete button sits over the end of the title row; hide what it covers instead of reflowing every row (#54022).
+   Hidden, the line project chip also stops taking clicks meant for the button. */
 [data-worktree-card-hover-trigger]:is(:hover, :focus-within)
   [data-worktree-card-title-row]:has(> [data-workspace-delete-quick-action])
   :is(
     [data-worktree-card-slot='time'],
     [data-worktree-card-slot='working'],
-    [data-worktree-card-slot='monitoring']
+    [data-worktree-card-slot='monitoring'],
+    [data-worktree-card-slot='offline'],
+    [data-worktree-card-line-repo]
   ) {
   visibility: hidden;
 }
