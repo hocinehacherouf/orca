@@ -125,6 +125,7 @@
                       "el": "Row",
                       "when": "vars.titleIndicators",
                       "props": {
+                        "marker": "title-indicators",
                         "keep": true,
                         "align": "center",
                         "gap": "sm",

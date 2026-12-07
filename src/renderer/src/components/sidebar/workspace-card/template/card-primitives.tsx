@@ -32,7 +32,8 @@ const MARKERS: Readonly<Record<string, string>> = {
   'meta-row': 'data-worktree-card-meta-row',
   'hover-trigger': 'data-worktree-card-hover-trigger',
   'title-row': 'data-worktree-card-title-row',
-  'line-repo': 'data-worktree-card-line-repo'
+  'line-repo': 'data-worktree-card-line-repo',
+  'title-indicators': 'data-worktree-card-title-indicators'
 }
 
 const BOX_PROPS = [

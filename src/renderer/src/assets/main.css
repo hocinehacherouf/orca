@@ -2718,6 +2718,7 @@ html.native-shell .app-layout {
     [data-worktree-card-slot='working'],
     [data-worktree-card-slot='monitoring'],
     [data-worktree-card-slot='offline'],
+    [data-worktree-card-title-indicators],
     [data-worktree-card-line-repo]:not(:focus-within)
   ) {
   visibility: hidden;
@@ -2732,7 +2733,11 @@ html.native-shell .app-layout {
 /* Why: with nothing at the row's end to hide, the title would run under the button; keep it clear on that card only. */
 [data-worktree-card-hover-trigger]:is(:hover, :focus-within)
   [data-worktree-card-title-row]:has(> [data-workspace-delete-quick-action]):not(
-    :has([data-worktree-card-slot], [data-worktree-card-line-repo])
+    :has(
+      [data-worktree-card-slot],
+      [data-worktree-card-line-repo],
+      [data-worktree-card-title-indicators]
+    )
   ) {
   padding-right: calc(var(--spacing) * 5.5);
 }
