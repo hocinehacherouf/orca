@@ -2732,18 +2732,6 @@ html.native-shell .app-layout {
   visibility: hidden;
 }
 
-/* Why: with nothing at the row's end to hide, the title would run under the button; keep it clear on that card only. */
-[data-worktree-card-hover-trigger]:is(:hover, :focus-within)
-  [data-worktree-card-title-row]:has(> [data-workspace-delete-quick-action]):not(
-    :has(
-      [data-worktree-card-slot],
-      [data-worktree-card-line-repo],
-      [data-worktree-card-title-indicators]
-    )
-  ) {
-  padding-right: calc(var(--spacing) * 5.5);
-}
-
 /* Why: one multi-selected look for every list on the card surface (workspaces and
    agents); after the hover rules so it wins, and never on the active/open row. */
 [data-worktree-card-surface][data-worktree-card-selected]:not([data-worktree-card-active]) {
